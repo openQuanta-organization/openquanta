@@ -2,15 +2,54 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, CornerDownRight, Plus, Minus } from "lucide-react";
+import { Search, CornerDownRight, Plus, Minus, Bot, CircleX, Loader2 } from "lucide-react";
 
 const FAQ = () => {
   // State to track which FAQ item is open (null = all closed)
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [chatInput, setChatInput] = useState("");
+  const [chatLoading, setChatLoading] = useState(false);
+  const [chatResponse, setChatResponse] = useState<string | null>(null);
+  const [chatError, setChatError] = useState<string | null>(null);
 
   // Toggle logic
   const toggleFAQ = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
+  };
+
+  const handleChatSubmit = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (!chatInput.trim() || chatLoading) return;
+
+    setChatLoading(true);
+    setChatError(null);
+    setChatResponse(null);
+
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: chatInput }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || data.error) {
+        setChatError(data.error || "Something went wrong");
+      } else {
+        setChatResponse(data.response);
+      }
+    } catch {
+      setChatError("Failed to connect. Please try again.");
+    } finally {
+      setChatLoading(false);
+    }
+  };
+
+  const resetChat = () => {
+    setChatInput("");
+    setChatResponse(null);
+    setChatError(null);
   };
 
   // FAQ Data
@@ -56,36 +95,124 @@ const FAQ = () => {
           </p>
         </motion.div>
 
-        {/* 2. THE SEARCH BAR */}
+        {/* 2. THE SEARCH BAR / AI CHATBOT */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.2 }}
-          className="relative max-w-2xl mx-auto group mb-20"
+          className="max-w-2xl mx-auto mb-20"
         >
-          {/* Glow Effect */}
-          <div className="absolute -inset-1 bg-gradient-to-r from-purple-500/20 via-orange-500/20 to-purple-500/20 rounded-full blur-md opacity-0 group-hover:opacity-100 transition duration-500" />
-          
-          <div className="relative flex items-center w-full bg-[#0A0A0A] border border-white/10 rounded-full px-2 py-2 shadow-2xl">
-            {/* Left Icon & Divider */}
-            <div className="flex items-center pl-4 pr-3 gap-3">
-              <Search className="w-5 h-5 text-gray-500" />
-              <div className="h-6 w-px bg-gray-700/50" />
+          <form onSubmit={handleChatSubmit} className="flex items-center gap-3 w-full">
+            <div className="relative flex-1 group">
+              {/* Glow Effect */}
+              <div className="absolute -inset-1 bg-gradient-to-r from-purple-500/20 via-orange-500/20 to-purple-500/20 rounded-full blur-md opacity-0 group-hover:opacity-100 transition duration-500" />
+              
+              <div className="relative flex items-center w-full bg-[#0A0A0A] border border-white/10 rounded-full px-2 py-2 shadow-2xl">
+                {/* Left Icon & Divider */}
+                <div className="flex items-center pl-4 pr-3 gap-3">
+                  <Search className="w-5 h-5 text-gray-500" />
+                  <div className="h-6 w-px bg-gray-700/50" />
+                </div>
+
+                {/* Input Field */}
+                <input
+                  type="text"
+                  placeholder="Ask any question about openQuanta"
+                  value={chatInput}
+                  onChange={(e) => setChatInput(e.target.value)}
+                  disabled={chatLoading}
+                  className="flex-1 bg-transparent text-white placeholder-gray-600 focus:outline-none text-base md:text-lg py-3 disabled:opacity-60"
+                />
+
+                {/* Right Action Button */}
+                <button
+                  type="submit"
+                  disabled={chatLoading || !chatInput.trim()}
+                  aria-label="Ask openQuanta Assistant"
+                  className="flex items-center justify-center w-12 h-12 rounded-full bg-gray-300 hover:bg-white transition-colors duration-200 group/btn disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {chatLoading ? (
+                    <Loader2 className="w-5 h-5 text-black animate-spin" />
+                  ) : (
+                    <CornerDownRight className="w-5 h-5 text-black transition-transform duration-200 group-hover/btn:-rotate-90" />
+                  )}
+                </button>
+              </div>
             </div>
 
-            {/* Input Field */}
-            <input
-              type="text"
-              placeholder="Ask any question about openQuanta"
-              className="flex-1 bg-transparent text-white placeholder-gray-600 focus:outline-none text-base md:text-lg py-3"
-            />
+            {(chatResponse || chatError) && (
+              <button
+                type="button"
+                onClick={resetChat}
+                aria-label="Clear chat"
+                className="text-gray-400 hover:text-white transition-colors shrink-0"
+              >
+                <CircleX className="w-6 h-6" />
+              </button>
+            )}
+          </form>
 
-            {/* Right Action Button */}
-            <button className="flex items-center justify-center w-12 h-12 rounded-full bg-gray-300 hover:bg-white transition-colors duration-200 group/btn">
-              <CornerDownRight className="w-5 h-5 text-black transition-transform duration-200 group-hover/btn:-rotate-90" />
-            </button>
-          </div>
+          <AnimatePresence mode="wait">
+            {chatLoading && (
+              <motion.div
+                key="chat-loading"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                className="mt-4 p-5 bg-[#0A0A0A] border border-white/10 rounded-2xl text-left"
+              >
+                <div className="flex items-center gap-2 text-gray-400 text-sm">
+                  <Loader2 className="w-4 h-4 animate-spin text-[#FF4D00]" />
+                  <span>Thinking...</span>
+                </div>
+              </motion.div>
+            )}
+
+            {chatError && !chatLoading && (
+              <motion.div
+                key="chat-error"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                className="mt-4 p-5 bg-red-500/10 border border-red-500/30 rounded-2xl text-left"
+              >
+                <p className="text-red-400 text-sm">{chatError}</p>
+                <button
+                  type="button"
+                  onClick={() => handleChatSubmit()}
+                  className="mt-2 text-xs text-gray-300 hover:text-white underline"
+                >
+                  Try again
+                </button>
+              </motion.div>
+            )}
+
+            {chatResponse && !chatLoading && (
+              <motion.div
+                key="chat-response"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                className="mt-4 p-6 bg-[#0A0A0A] border border-white/10 rounded-2xl text-left shadow-lg shadow-purple-900/5"
+              >
+                <div className="flex items-center gap-2 mb-3">
+                  <Bot className="w-4 h-4 text-[#FF4D00]" />
+                  <span className="text-xs font-medium text-gray-400">openQuanta Assistant</span>
+                </div>
+                <p className="text-gray-200 text-sm md:text-base leading-relaxed whitespace-pre-wrap">
+                  {chatResponse}
+                </p>
+                <button
+                  type="button"
+                  onClick={resetChat}
+                  className="mt-4 text-xs text-gray-500 hover:text-white transition-colors"
+                >
+                  Ask another question
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
 
         {/* 3. FAQ ACCORDION LIST */}

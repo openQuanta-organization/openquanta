@@ -1,0 +1,40 @@
+# OpenQuanta
+
+## What
+Decentralized research publishing platform. Scientists/DAOs publish, review, discover peer-reviewed research. All minted on-chain on Solana.
+
+## Features
+- Publishing: Submit papers
+- Peer Review: Author/reviewer profiles, workflows
+- Discovery: Browse/search papers
+- On-chain Minting: Research/reviews on Solana
+- Wallet Integration: Solana wallets (Phantom, Solflare, etc.)
+
+## How It Works
+**Authors**: Connect wallet → Create profile → Submit paper → Get reviews
+**Reviewers**: Connect wallet → Create profile → Browse → Submit reviews
+**Readers**: Browse /discover → Preview → Pay SOL to unlock full paper
+
+## Key Pages
+- `/` Homepage
+- `/discover` Browse papers
+- `/login` Auth
+- `/dashboard` User dashboard
+- `/publish` Submit research
+
+## Payment
+- Pay SOL to unlock papers (0.1, 0.5, 1.0 SOL options)
+- Via Solana wallet
+- Access stored in localStorage
+
+## Tech
+- Frontend: Next.js, React, TypeScript, Tailwind
+- Blockchain: Solana, Anchor, Web3.js
+- UI: Radix, Lucide, Framer Motion
+
+## Problems Solved
+- Research dying in desk drawers
+- Giving away credit to get published
+- Geographic bias in science
+- Curators with perverse incentives
+- Paywalled distributors
