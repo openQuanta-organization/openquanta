@@ -20,6 +20,13 @@ OpenQuanta is actively in development. Core protocol concepts and a demo are ava
 ## Links
 - Live Demo: https://openquanta.science
 - Documentation: https://docs.openquanta.science
-- Report a bug / issues: https://github.com/dev-emmy001/openquanta/issues (Not Deployed Yet)
+- Report a bug / issues: https://github.com/openQuanta-organization/openquanta/issues
+
+## Configuration
+Copy `.env.example` to `.env.local` and configure:
+- `GROQ_API_KEY`: Enables live AI replies in the FAQ chatbot (`/api/chat`).
+- `NEXT_PUBLIC_APP_URL`: Optional URL of the deployed `openQuanta-v1` web app (wires `Sign In` and `Get Started`). Defaults to `#faq` while decoupled.
+- `NEXT_PUBLIC_DOCS_URL`: Optional URL of the documentation site.
+- `NEXT_PUBLIC_CONTACT_EMAIL`: Public contact email (defaults to `openquanta@gmail.com`).
 
 OpenQuanta:decentralize authorship, democratize access, and make scientific value portable.

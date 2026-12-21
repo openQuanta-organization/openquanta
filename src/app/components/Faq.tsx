@@ -77,7 +77,7 @@ const FAQ = () => {
   ];
 
   return (
-    <section className="w-full bg-black text-white py-24 px-6 md:px-12">
+    <section id="faq" className="w-full bg-black text-white py-24 px-6 md:px-12 scroll-mt-20">
       <div className="max-w-4xl mx-auto text-center">
         
         {/* 1. Header Text */}

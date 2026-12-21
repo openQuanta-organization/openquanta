@@ -142,7 +142,7 @@ const CookiePolicyPage = () => {
           <p className="text-gray-400 mb-4">
             Need more details about our data practices?
           </p>
-          <a href="/privacy" className="inline-block px-6 py-3 rounded-full bg-white text-black font-semibold hover:bg-gray-200 transition-colors">
+          <a href="/privacyandpolicy" className="inline-block px-6 py-3 rounded-full bg-white text-black font-semibold hover:bg-gray-200 transition-colors">
             View Privacy Policy
           </a>
         </motion.div>

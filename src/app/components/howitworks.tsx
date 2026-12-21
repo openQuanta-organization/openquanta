@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 export default function HowItWorks() {
     return (
-        <div className="container mx-auto px-6 max-w-7xl">
+        <div id="how-it-works" className="container mx-auto px-6 max-w-7xl scroll-mt-24">
             <motion.span
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}

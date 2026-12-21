@@ -3,6 +3,7 @@
 import React, { useRef, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ChevronRight, Play } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 // helper component
 const GridBeam = ({ left, delay, duration, color }: { left: string, delay: number, duration: number, color: string }) => (
@@ -101,14 +102,20 @@ const Hero = () => {
                     transition={{ duration: 0.6, delay: 0.3 }}
                     className="flex flex-col items-center sm:flex-row gap-4 mb-20 w-full sm:w-auto"
                 >
-                    <button className="h-12 px-8 rounded-full w-80 bg-white text-black font-semibold hover:bg-gray-200 transition-colors flex items-center justify-center gap-2 shadow-[0_0_20px_-5px_rgba(255,255,255,0.4)]">
+                    <a
+                        href={siteConfig.getStartedUrl}
+                        className="h-12 px-8 rounded-full w-80 bg-white text-black font-semibold hover:bg-gray-200 transition-colors flex items-center justify-center gap-2 shadow-[0_0_20px_-5px_rgba(255,255,255,0.4)]"
+                    >
                         Get Started
                         <ChevronRight className="w-4 h-4" />
-                    </button>
-                    <button className="h-12 px-8 rounded-full justify-center w-fit bg-white/5 border border-white/10 text-white font-medium hover:bg-white/10 transition-colors backdrop-blur-sm flex items-center gap-2">
+                    </a>
+                    <a
+                        href="#how-it-works"
+                        className="h-12 px-8 rounded-full justify-center w-fit bg-white/5 border border-white/10 text-white font-medium hover:bg-white/10 transition-colors backdrop-blur-sm flex items-center gap-2"
+                    >
                         <Play className="w-4 h-4" />
                         Watch Demo
-                    </button>
+                    </a>
                 </motion.div>
 
                 {/* Floating Glass Interface */}

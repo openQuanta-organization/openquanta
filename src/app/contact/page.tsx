@@ -5,6 +5,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { motion } from "framer-motion";
 import { Mail, MessageSquare, MapPin, Send, ArrowRight, Twitter, Linkedin } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 const ContactPage = () => {
   // Simple state for form handling (visual only for now) - not implemented
@@ -77,8 +78,8 @@ const ContactPage = () => {
               <p className="text-gray-400 text-sm mb-6 leading-relaxed">
                 For account issues, general inquiries, or feedback about the platform.
               </p>
-              <a href="mailto:hello@openquanta.com" className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-purple-400 transition-colors">
-                hello@openquanta.com <ArrowRight className="w-4 h-4" />
+              <a href={`mailto:${siteConfig.contactEmail}`} className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-purple-400 transition-colors">
+                {siteConfig.contactEmail} <ArrowRight className="w-4 h-4" />
               </a>
             </motion.div>
 

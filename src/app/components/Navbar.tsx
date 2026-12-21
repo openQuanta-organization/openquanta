@@ -3,13 +3,14 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { Variants } from 'framer-motion';
+import { siteConfig } from '@/lib/site-config';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const links = [
     { name: 'Marketplace', href: '/marketplace', badge: 'Coming Soon' },
     { name: 'Blogs', href: '/blog' },
-    { name: 'Docs', href: '#' },
+    { name: 'Docs', href: siteConfig.docsHref },
     { name: 'About', href: '/about' },
   ];
 
@@ -99,7 +100,7 @@ const Navbar: React.FC = () => {
           {/* 3. RIGHT SECTION */}
           <div className="z-10 flex items-center gap-4">
             <a
-              href="https://openquanta.vercel.app/"
+              href={siteConfig.signInUrl}
               className="hidden text-sm font-medium text-white transition-opacity hover:opacity-80 md:block"
             >
               Sign In
@@ -151,7 +152,7 @@ const Navbar: React.FC = () => {
 
               {/* Sign In Link Animation */}
               <motion.a
-                href="#"
+                href={siteConfig.signInUrl}
                 variants={itemVariants}
                 className="mt-4 border-t border-white/10 pt-4 text-lg font-bold text-white w-full text-right"
               >

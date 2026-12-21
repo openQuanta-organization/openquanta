@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Twitter, Youtube, Linkedin, Disc, ArrowUp, Globe } from "lucide-react";
 import Image from "next/image";
 import FAQ from "./Faq";
+import { siteConfig } from "@/lib/site-config";
 
 const Footer = () => {
   // Function to scroll to top
@@ -26,14 +27,14 @@ const Footer = () => {
       links: [
         { name: "About Us", href: "/about" },
         { name: "Contact Us", href: "/contact" },
-        { name: "Whitepaper", href: "#" },
+        { name: "Whitepaper", href: siteConfig.docsHref },
       ],
     },
     {
       title: "Community & Ecosystem",
       links: [
-        { name: "DAOs", href: "#" },
-        { name: "Research Highlights", href: "#" },
+        { name: "DAOs", href: "#faq" },
+        { name: "Research Highlights", href: "#faq" },
         { name: "Blog / Insights", href: "/blog" },
       ],
     },
@@ -51,9 +52,12 @@ const Footer = () => {
           All you need is your research. We handle the rest from on-chain proof
           to peer discovery.
         </p>
-        <button className="bg-[#FF4D00] hover:bg-[#e04400] text-white px-8 py-3 rounded-full font-medium transition-all transform hover:scale-105 active:scale-95">
+        <a
+          href={siteConfig.getStartedUrl}
+          className="inline-block bg-[#FF4D00] hover:bg-[#e04400] text-white px-8 py-3 rounded-full font-medium transition-all transform hover:scale-105 active:scale-95"
+        >
           Get Started
-        </button>
+        </a>
       </div>
 
       {/*main footer */}
@@ -121,7 +125,7 @@ const Footer = () => {
 
           {/* Copyright & Bottom Info*/}
           <div className="mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-xs text-gray-600">
-            <p>© 2025 OpenQuanta. All rights reserved.</p>
+            <p>© 2026 openQuanta. All rights reserved.</p>
           </div>
         </div>
       </div>

@@ -5,6 +5,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { motion } from "framer-motion";
 import { Scale, FileText, Ban, ShieldAlert, Globe, Clock } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 const TermsPage = () => {
   const sections = [
@@ -159,7 +160,7 @@ const TermsPage = () => {
           <p className="text-gray-400 mb-4">
             Questions about our terms?
           </p>
-          <a href="mailto:legal@openquanta.com" className="inline-block px-6 py-3 rounded-full bg-white text-black font-semibold hover:bg-gray-200 transition-colors">
+          <a href={`mailto:${siteConfig.contactEmail}`} className="inline-block px-6 py-3 rounded-full bg-white text-black font-semibold hover:bg-gray-200 transition-colors">
             Contact Legal Team
           </a>
         </motion.div>

@@ -5,6 +5,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { motion } from "framer-motion";
 import { Shield, Lock, FileText, Eye } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 const PrivacyPage = () => {
   const sections = [
@@ -142,7 +143,7 @@ const PrivacyPage = () => {
           <p className="text-gray-400 mb-4">
             Have specific questions about our privacy practices?
           </p>
-          <a href="mailto:privacy@openquanta.com" className="inline-block px-6 py-3 rounded-full bg-white text-black font-semibold hover:bg-gray-200 transition-colors">
+          <a href={`mailto:${siteConfig.contactEmail}`} className="inline-block px-6 py-3 rounded-full bg-white text-black font-semibold hover:bg-gray-200 transition-colors">
             Contact Privacy Team
           </a>
         </motion.div>
