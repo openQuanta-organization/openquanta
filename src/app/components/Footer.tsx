@@ -2,12 +2,17 @@
 
 import React from "react";
 import Link from "next/link";
-import { Twitter, Youtube, Linkedin, Disc, ArrowUp } from "lucide-react";
+import { Twitter, Youtube, Linkedin, Disc, ArrowUp, Globe } from "lucide-react";
 import Image from "next/image";
 import FAQ from "./Faq";
 import { siteConfig } from "@/lib/site-config";
 
 const Footer = () => {
+  // Function to scroll to top
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const footerLinks = [
     {
       title: "Policy & Legal",
@@ -41,17 +46,17 @@ const Footer = () => {
       {/* cta */}
       <div className="container mx-auto px-6 text-center mb-20">
         <h2 className="text-2xl md:text-4xl font-medium mb-4 tracking-tight">
-          Publish Open. Get Paid by AI.
+          Start Publishing
         </h2>
-        <p className="text-gray-400 mb-8 mx-auto max-w-xl text-sm md:text-base">
-          Keep your research free for human readers while licensing quantum-safe
-          datasets in Solana USDC via x402.
+        <p className="text-gray-400 mb-8 mx-auto text-sm md:text-base">
+          All you need is your research. We handle the rest from on-chain proof
+          to peer discovery.
         </p>
         <a
           href={siteConfig.getStartedUrl}
           className="inline-block bg-[#FF4D00] hover:bg-[#e04400] text-white px-8 py-3 rounded-full font-medium transition-all transform hover:scale-105 active:scale-95"
         >
-          Start Building
+          Get Started
         </a>
       </div>
 
@@ -74,9 +79,9 @@ const Footer = () => {
                 </div>
 
                 <p className="text-gray-500 text-sm leading-relaxed mb-8 max-w-sm">
-                  Quantum-safe provenance and x402 USDC licensing for scientific
-                  research on Solana. Free to read for humans; automated on-chain
-                  royalties when AI agents and labs license verified datasets.
+                  Publish your research on-chain, create authorship NFT with
+                  metadata, earn recognition without gatekeepers, and join a
+                  global community redefining publishing collaboration.
                 </p>
               </div>
 
@@ -129,7 +134,7 @@ const Footer = () => {
         {/* Browser Support Indicator */}
         <div className="flex items-center gap-2 text-xs text-gray-500">
           <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
-          <span>Solana Native &bull; Zero $QPT Emissions in v1</span>
+          <span>All browser support</span>
         </div>
 
         {/* Scroll To Top */}

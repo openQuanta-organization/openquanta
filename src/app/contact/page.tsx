@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { motion } from "framer-motion";
-import { Mail, MessageSquare, Send, ArrowRight, Twitter, Linkedin } from "lucide-react";
+import { Mail, MessageSquare, MapPin, Send, ArrowRight, Twitter, Linkedin } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 
 const ContactPage = () => {
@@ -55,7 +55,7 @@ const ContactPage = () => {
             className="text-gray-400 text-lg max-w-2xl mx-auto"
           >
             Have questions about the protocol, partnerships, or just want to say hi? <br className="hidden md:block" />
-            We&apos;d love to hear from you.
+            We'd love to hear from you.
           </motion.p>
         </div>
 

@@ -1,26 +1,40 @@
-# openQuanta Protocol Knowledge Base (v1 Canonical)
+# OpenQuanta
 
-## What is openQuanta?
-openQuanta is the Quantum-Safe Provenance and x402 USDC Licensing Protocol for Scientific Research on Solana.
-Reading research papers is 100% free for human readers forever. Revenue and verification run strictly on real Solana USDC cashflows — zero inflationary $QPT token emissions and no Stripe checkout at launch.
+## What
+Decentralized research publishing platform. Scientists/DAOs publish, review, discover peer-reviewed research. All minted on-chain on Solana.
 
-## Core v1 Loop
-1. Publish Free & Mint Provenance: Papers and metadata are stored permanently on Arweave via @ardrive/turbo-sdk and anchored on Solana with a non-transferable (soulbound) Metaplex Core Authorship NFT.
-2. Quantum-Safe Security (NIST PQC): Gated commercial datasets are encrypted client-side with Hybrid KEM (X25519 + NIST FIPS 203 ML-KEM-768) and AES-256-GCM against Harvest-Now-Decrypt-Later (HNDL) attacks. Authorship manifests commit SHA-3/BLAKE3 content hashes and FIPS 204 (ML-DSA-65) or FIPS 205 (SLH-DSA) attestation hashes on-chain (+64 bytes), ready for Solana's 2027 PQC transition (SIMD-0759).
-3. Staked USDC Verification Bounties: Sponsors fund fixed-pool USDC bounties for objectively reproducible claims (code, benchmarks, proofs, datasets). Verifiers stake USDC, submit reproducible proof on Arweave, earn bounty payouts plus portable on-chain reputation, and unlock recurring licensing royalties.
-4. x402 USDC Licensing & Automated Royalties: Verified datasets expose llms.txt, MCP metadata, and HTTP 402 Payment Required (x402) endpoints on Solana USDC. Payment mints an opt-in LicenseReceipt PDA and credits a pull-based RoyaltySplitter PDA: 75% Authors & Co-Authors, 20% Verified Reviewers, 5% Protocol Treasury.
+## Features
+- Publishing: Submit papers
+- Peer Review: Author/reviewer profiles, workflows
+- Discovery: Browse/search papers
+- On-chain Minting: Research/reviews on Solana
+- Wallet Integration: Solana wallets (Phantom, Solflare, etc.)
 
-## Genesis Vertical & Distribution
-openQuanta launches where claims are objectively verifiable and sponsor budgets already exist: Post-Quantum Cryptography, Solana/ZK Security Audits, and Reproducible AI/ML Benchmarks.
-Non-dilutive runway ladder: Superteam Microgrants (up to $10k) -> Solana Foundation Public-Good Grant -> Colosseum Hackathon ($250k pre-seed track).
+## How It Works
+**Authors**: Connect wallet → Create profile → Submit paper → Get reviews
+**Reviewers**: Connect wallet → Create profile → Browse → Submit reviews
+**Readers**: Browse /discover → Preview → Pay SOL to unlock full paper
 
-## Roadmap & v2 Vaults
-- v1 (Launch): 100% Solana USDC native, Arweave permanent storage, soulbound Core NFTs, NIST PQC provenance, USDC replication bounties, and x402 AI dataset licensing (75% / 20% / 5% split).
-- v2 (Post-Traction & Audit): Principal-protected No-Loss Yield Vaults (USDC / JitoSOL) routing yield to milestone-gated grants (split adjusts to 60% Authors / 20% Vault Patrons / 15% Verified Reviewers / 5% Protocol Treasury). Optional fiat-to-USDC on-ramps are added only if Web2 enterprises request invoicing.
-- $QPT Token: Strictly deferred until real TVL, verified datasets, and recurring licensing revenue exist.
+## Key Pages
+- `/` Homepage
+- `/discover` Browse papers
+- `/login` Auth
+- `/dashboard` User dashboard
+- `/publish` Submit research
 
-## Tech Stack
-- On-Chain: Solana, Anchor 0.31.1 (Rust), Metaplex Core, SPL USDC
-- Cryptography: Audited NIST PQC standards (FIPS 203 ML-KEM-768, FIPS 204 ML-DSA-65, FIPS 205 SLH-DSA) — no custom math
-- Storage & Payments: Arweave (@ardrive/turbo-sdk), x402 HTTP 402 USDC micropayments, llms.txt / MCP
-- Web App: Next.js, React, TypeScript, Tailwind CSS, Supabase
+## Payment
+- Pay SOL to unlock papers (0.1, 0.5, 1.0 SOL options)
+- Via Solana wallet
+- Access stored in localStorage
+
+## Tech
+- Frontend: Next.js, React, TypeScript, Tailwind
+- Blockchain: Solana, Anchor, Web3.js
+- UI: Radix, Lucide, Framer Motion
+
+## Problems Solved
+- Research dying in desk drawers
+- Giving away credit to get published
+- Geographic bias in science
+- Curators with perverse incentives
+- Paywalled distributors

@@ -4,6 +4,7 @@ import React from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { motion } from "framer-motion";
+import { Calendar, Clock, ArrowUpRight, User } from "lucide-react";
 import BlogCard from "../components/Blogcard";
 
 // dummy data for blog posts
