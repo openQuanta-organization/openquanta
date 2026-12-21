@@ -7,29 +7,33 @@ import { motion } from "framer-motion";
 const Features = () => {
   const featureData = [
     {
-      title: "Sharing with colleagues with collea",
-      description: "Companies invest in security measures to ensure continuity, comply with legal requirements, and preserve customer trust.",
-      imageSrc: "/images/share.svg",
-      width: 800,
-      height: 600,
-    },
-    {
-      title: "Paper Submitted for Review",
-      description: "Companies invest in security measures ensure continuity, comply with legal requirements, and preserve customer trust However, these.",
+      title: "Open-Access Publishing & Soulbound Provenance",
+      description:
+        "Publish papers free for humans on Arweave and mint a non-transferable Metaplex Core Authorship NFT with SHA-3/BLAKE3 and ML-DSA-65 commitments on Solana.",
       imageSrc: "/images/publish.svg",
       width: 800,
       height: 600,
     },
     {
-      title: "Review analytics and data",
-      description: "Companies invest in security measures to ensure continuity, comply with legal requirements, and preserve customer trust.",
+      title: "Staked USDC Verification Bounties",
+      description:
+        "Sponsors fund fixed-pool USDC bounties for objectively reproducible claims — code, proofs, and benchmarks. Verifiers stake USDC, submit evidence, and earn portable on-chain reputation.",
       imageSrc: "/images/review-card.svg",
       width: 800,
       height: 600,
     },
     {
-      title: "Dashboard customization",
-      description: "Companies invest in security measures ensure continuity, comply with legal requirements, and preserve customer trust However, these.",
+      title: "x402 USDC Licensing for AI Agents & Labs",
+      description:
+        "Verified datasets expose llms.txt, MCP metadata, and HTTP 402 Payment Required endpoints. Agents pay per dataset in Solana USDC and receive an opt-in LicenseReceipt PDA.",
+      imageSrc: "/images/share.svg",
+      width: 800,
+      height: 600,
+    },
+    {
+      title: "Automated On-Chain Royalty Splitter",
+      description:
+        "Pull-based Solana smart contract accounting eliminates manual payouts and splits every USDC license automatically: 75% Authors & Co-Authors, 20% Verified Reviewers, 5% Protocol Treasury.",
       imageSrc: "/images/user-profile.svg",
       width: 800,
       height: 600,
@@ -37,124 +41,87 @@ const Features = () => {
   ];
 
   return (
-    <section className="relative w-full bg-black text-white py-24 px-6 md:px-12 overflow-hidden">
-
-      {/*background animation */}
+    <section
+      id="architecture"
+      className="relative w-full bg-black text-white py-24 px-6 md:px-12 overflow-hidden scroll-mt-20"
+    >
       <div className="absolute inset-0 w-full h-full pointer-events-none">
-        {/* Purple Blob */}
         <motion.div
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [1, 1, 1],
-            x: [0, 50, 0],
-          }}
-          transition={{
-            duration: 15,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute top-[10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-purple-900/30 blur-[100px]"
+          animate={{ scale: [1, 1.2, 1], x: [0, 50, 0] }}
+          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-[10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-purple-900/20 blur-[100px]"
         />
-        {/* Pink/Red Blob */}
         <motion.div
-          animate={{
-            scale: [1, 1.1, 1],
-            opacity: [1, 1, 1],
-            x: [0, -30, 0],
-            y: [0, 50, 0],
-          }}
-          transition={{
-            duration: 12,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 2,
-          }}
-          className="absolute bottom-[10%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-rose-900/20 blur-[100px]"
+          animate={{ scale: [1, 1.1, 1], x: [0, -30, 0], y: [0, 50, 0] }}
+          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+          className="absolute bottom-[10%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-orange-900/15 blur-[100px]"
         />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto">
+        <div className="mb-16">
+          <motion.span
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-[#FF4D00] text-sm uppercase tracking-widest font-semibold mb-4 block"
+          >
+            Core v1 Architecture
+          </motion.span>
 
-        {/*header*/}
-        {/* <div className="text-center mb-20 space-y-6">
-          <span className="text-xs font-medium text-gray-500 uppercase tracking-wide">
-            The modern standard
-          </span>
-          <h2 className="text-3xl md:text-5xl font-bold mt-6 tracking-tight">
-            Beautiful documentation <br className="hidden md:block" />
-            that converts users
-          </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto md:text-sm text-xs">
-            A platform you can rely on to reach your audience
-          </p>
-        </div> */}
-         <div className="mb-20">
-                            <motion.span
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                className="text-purple-400 text-lg font-medium mb-4 block"
-                            >
-                                How it works
-                            </motion.span>
-        
-                            <div className="flex flex-col lg:flex-col gap-12 justify-between">
-                                <motion.h2
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: 0.1 }}
-                                    className="text-5xl md:text-6xl text-white max-w-3xl tracking-tighter leading-[1.1]"
-                                >
-                                    what you can do what you
-                                </motion.h2>
-        
-                                <motion.p
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: 0.2 }}
-                                    className="text-gray-400 text-lg max-w-xl leading-relaxed"
-                                >
-                                    Every layer of openQuanta is designed for scientific collaboration and transparent publishing.  Each piece plays a vital role in advancing open research. 
-                                </motion.p>
-                            </div>
-                        </div>
-
-        {/* grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16">
-          {featureData.map((feature, index) => (
-            <motion.div
-              key={index}
+          <div className="flex flex-col gap-6">
+            <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
+              transition={{ delay: 0.1 }}
+              className="text-4xl md:text-6xl text-white max-w-3xl tracking-tighter leading-[1.08]"
+            >
+              Four primitives. Zero filler.
+            </motion.h2>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="text-gray-400 text-lg max-w-2xl leading-relaxed"
+            >
+              Every layer of openQuanta v1 runs natively on Solana &amp; Arweave with
+              real USDC settlement — no inflationary token emissions, no chargebacks, and
+              no hidden intermediaries.
+            </motion.p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14">
+          {featureData.map((feature, index) => (
+            <motion.div
+              key={feature.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.08 }}
               className="flex flex-col group"
             >
-
-              {/* image container */}
-              <div className="relative w-full bg-[#0A0A0A]/50 backdrop-blur-sm border border-white/5 overflow-hidden mb-8 transition-all duration-300 group-hover:border-white/20 group-hover:shadow-2xl ">
+              <div className="relative w-full rounded-2xl bg-[#0A0A0A]/80 backdrop-blur-sm border border-white/10 overflow-hidden mb-6 transition-all duration-300 group-hover:border-white/20">
                 <Image
                   src={feature.imageSrc}
                   alt={feature.title}
                   width={feature.width}
                   height={feature.height}
-                  className="w-full h-auto hover:scale-105 transition-transform duration-500"
+                  className="w-full h-auto group-hover:scale-[1.02] transition-transform duration-500"
                 />
-
               </div>
 
-              {/* TEXT CONTENT */}
-              <div className="text-center md:text-left space-y-3">
-                <h3 className="text-xl font-semibold text-gray-200 group-hover:text-white transition-colors">
+              <div className="text-center md:text-left space-y-2.5">
+                <h3 className="text-xl font-semibold text-white">
                   {feature.title}
                 </h3>
-                <p className="text-sm md:text-base text-gray-500 leading-relaxed max-w-md mx-auto md:mx-0">
+                <p className="text-sm md:text-base text-gray-400 leading-relaxed max-w-lg mx-auto md:mx-0">
                   {feature.description}
                 </p>
               </div>
-
             </motion.div>
           ))}
         </div>

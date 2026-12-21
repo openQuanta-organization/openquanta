@@ -10,8 +10,9 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "openQuanta",
-  description: "Publish your research on-chain, create authorship NFT with metadata, earn recognition without gatekeepers, and join a global community redefining publishing collaboration.",
+  title: "openQuanta — Quantum-Safe Science & x402 USDC Licensing on Solana",
+  description:
+    "Publish papers free for humans on Solana & Arweave. Encrypt datasets with NIST ML-KEM-768, verify claims via USDC bounties, and earn 75% automatically whenever AI agents or labs license your work via x402.",
   icons: {
     icon: "/icons/siteicon.svg",
   },
